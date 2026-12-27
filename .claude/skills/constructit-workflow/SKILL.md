@@ -169,6 +169,9 @@ The E2E needs Playwright browsers; it has always worked here. Count PASSED lines
   `Closes #N` for issues. Push to origin/master every time (standing directive).
 - The agents don't commit; you do, after review. DESIGN.md updates ride the same commit as the
   code they describe.
+- **Leave `CLAUDE.md` alone** in ordinary work: no status, no "what now exists", no new rules in
+  passing. The only edit is correcting what has become wrong. Status and decisions go into
+  `DESIGN.md`. An addition the user rejects is deleted, not reworded.
 
 ## 7. The deploy loop
 
