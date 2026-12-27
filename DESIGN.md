@@ -538,6 +538,32 @@ The test cases double as the model's **worked spec examples** (perpendicular bis
 rounded-rect macro, bolt circle, hole pattern). Same pattern extends to phase-2:
 construct in code → export STL/3MF → assert manifold / volume / bbox.
 
+### Working on the engine — doctrines, and the traps of a probe
+
+Each was learned from a real defect; a review checks them.
+
+- **Recorded, never discovered**: what the editor derives for the user (outline follow, orbit replication, snap
+  links) is an explicit step in the journal; a replay discovers nothing anew.
+- **A click is a choice, state restates as a value**: clicks stay verbatim in steps, positions and parameters
+  restate current values, scored choices persist as signs and are never scored again.
+- **A stored literal's meaning is frozen** once a build that writes it may have shipped: a change of meaning needs a
+  header version, a migration that reports through `loadNotes`, and a fixture file saved by the older build.
+- **Watertight or refused**: `assertManifold` on every solid in every test; an exact path never degrades silently to
+  a mesh path. Every refusal names the element and an alternative.
+- **Explicit anchors beat compensation**; **structure at build time, values at eval time** (OP-21).
+
+A probe test is wrong more often than the feature. Check first:
+
+- *Gesture*: a jamb grabbed on the centerline (the leg wins: grab between the faces); a drag that ends in weld range;
+  a click on a circle's center where its outline was meant.
+- *Shared nodes*: a click on an existing point reuses it and couples the two objects.
+- *State*: the first click selects the group and the second the member; creating a datum or face switches the sketch
+  space (`setActiveSpace("plan")` back); a dimension tool takes a last click for its line.
+- *Undo*: a live edit without a checkpoint reverts on the first undo. Undo and reload rebuild the `Document`: fetch
+  every `Element` and `ScalarEntry` from `ed.doc` again.
+- *API*: `assertClose` takes its message as `msg=`; `.mm` throws on an angle (`.value`, `.deg`).
+- *Playwright*: check the bounding box of the canvas before computing world to screen; the wheel acts at the cursor.
+
 ### Showcases (worked spec examples — as built)
 
 The four persona showcases agreed at the *Session 3 kickoff* are **tests**, one class each, with the spec

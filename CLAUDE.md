@@ -176,6 +176,22 @@ Quantities are stored in canonical base units — **mm for length, rad for angle
 tracks length/angle exponents; `+`/`-` require equal dimension, `*`/`/` combine them, and a
 `DimensionError` is caught into node invalidity.
 
+## Working method
+
+The method is the personal skills `dev-workflow` and `spec-round` (`~/.claude/skills/`); the
+repository has no skills of its own. What they take from this project:
+
+- Work queue: the issues of `haumacher/constructit` and the "Open work queue" in `DESIGN.md`. Commit to
+  `master` and push every time; no pull requests.
+- Gate: `./gradlew ktlintFormat`, then `./gradlew jvmTest ktlintCheck jsBrowserDistribution -De2e=1`. A
+  `NoClassDefFoundError` in a test that was green is a stale build (concurrent Gradle runs): `--rerun-tasks`.
+- The user tests on `http://localhost:8123/`, served from `build/dist/js/productionExecutable`: rebuild the
+  bundle after each commit, never from a broken tree, and name the commit.
+- A report comes as a `.cit` script: load it verbatim, it becomes the regression test.
+- `DESIGN.md` has one writer at a time and changes with the code; its section "Working on the engine" holds the
+  doctrines and the traps of probe tests. **Leave this file alone** in ordinary work: no status, no rules in
+  passing, only corrections of what has become wrong.
+
 ## Conventions
 
 - Code comments cite design decisions as `OP-n` (e.g. `OP-5`, `OP-1`); these index into `DESIGN.md`.
